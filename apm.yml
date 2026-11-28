@@ -1,0 +1,22 @@
+name: isekai-observatory
+version: 1.0.0
+description: Shared agent instructions
+author: sayuprc
+target:
+  - claude
+  - codex
+  - cursor
+dependencies:
+  apm:
+    - google/skills/skills/cloud/cloud-run-basics
+    - google/skills/skills/cloud/gcloud
+    - google/skills/skills/cloud/google-cloud-networking-observability
+    - google/skills/skills/cloud/google-cloud-recipe-auth
+    - google/skills/skills/cloud/google-cloud-recipe-onboarding
+    - google/skills/skills/cloud/google-cloud-waf-cost-optimization
+    - google/skills/skills/cloud/google-cloud-waf-operational-excellence
+    - google/skills/skills/cloud/google-cloud-waf-performance-optimization
+    - google/skills/skills/cloud/google-cloud-waf-reliability
+    - google/skills/skills/cloud/google-cloud-waf-security
+    - google/skills/skills/cloud/google-cloud-waf-sustainability
+  mcp: []

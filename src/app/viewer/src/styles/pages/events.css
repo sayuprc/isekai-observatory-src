@@ -1,0 +1,284 @@
+/* イベント一覧とイベント詳細 */
+
+/* ---------- イベント一覧 (年ごとの年表) ---------- */
+
+.event-group {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 32px;
+  margin-top: 56px;
+}
+
+/* リリース一覧と同じく、絞り込みで 1 件も残らなかったグループは畳む */
+
+.event-group:not(:has([data-event-entry]:not([data-viewer-filter-match='false']))) {
+  display: none;
+}
+
+.event-group-label {
+  position: sticky;
+  top: 96px;
+  align-self: start;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.event-group-label-year {
+  font-family: Spectral, serif;
+  font-size: 40px;
+  line-height: 1;
+}
+
+.event-group-count {
+  display: block;
+  margin-top: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--fg-muted);
+}
+
+.event-group-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* 日付と題名のあいだに縦の線と点を通し、時間の流れとして見せる
+   行の区切り線は本文側にだけ引き、縦の線を途切れさせない */
+
+.event-line {
+  --event-line-ground: var(--bg);
+
+  display: grid;
+  grid-template-columns: 104px 20px minmax(0, 1fr) 24px;
+  column-gap: 16px;
+  align-items: start;
+  padding: 0 16px;
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.event-home-list .event-line {
+  --event-line-ground: var(--bg-elev);
+}
+
+.event-line-date {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-end;
+  padding-top: 20px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.event-line-date-main {
+  font-size: 20px;
+  letter-spacing: 0.04em;
+}
+
+.event-line-date-sub {
+  font-size: 11px;
+  color: var(--fg-muted);
+}
+
+.event-line-axis {
+  position: relative;
+  align-self: stretch;
+}
+
+.event-line-axis::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  content: '';
+  border-left: 1px solid var(--line);
+}
+
+.event-line-dot {
+  position: absolute;
+  top: 29px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  background: var(--accent-strong);
+  border-radius: 999px;
+  box-shadow: 0 0 0 4px var(--event-line-ground);
+  transform: translateX(-50%);
+}
+
+/* 状態は色だけに頼らず点の形で表す。期間は縦長、延期・中止は白抜き、日付未定は破線 */
+
+.event-line[data-span] .event-line-dot {
+  height: 30px;
+}
+
+.event-line[data-inactive] .event-line-dot {
+  background: var(--event-line-ground);
+  border: 1.5px solid var(--fg-muted);
+}
+
+.event-line[data-undated] .event-line-axis::before {
+  border-left-style: dashed;
+}
+
+.event-line[data-undated] .event-line-dot {
+  background: var(--event-line-ground);
+  border: 1.5px dashed var(--fg-muted);
+}
+
+.event-line-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* 種別と会場はリリース一覧と同じく題名の下の段にまとめる */
+
+.event-line-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+}
+
+.event-line-title {
+  font-size: 18px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.event-line-status {
+  display: inline-block;
+  padding: 1px 8px;
+  margin-left: 10px;
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+.event-line-venue {
+  font-size: 13px;
+  color: var(--fg-muted);
+  overflow-wrap: anywhere;
+}
+
+/* 延期・中止は元の開催日の位置に残しつつ、タイトルを抑えて通常の予定と区別する */
+
+.event-line[data-inactive] .event-line-title {
+  color: var(--fg-muted);
+}
+
+.event-line-arrow {
+  padding-top: 22px;
+  color: var(--fg-muted);
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .event-line:hover {
+    --event-line-ground: var(--bg-elev);
+
+    background: var(--bg-elev);
+  }
+
+  .event-line:hover .event-line-arrow {
+    color: var(--accent-strong);
+    transform: translateX(3px);
+  }
+}
+
+.event-line:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: -2px;
+}
+
+.event-home-list {
+  padding: 0;
+  margin: 0 0 24px;
+  list-style: none;
+}
+
+/* 年見出しがないので開始日に年を付ける分、日付列を広げる */
+
+.event-line-with-year {
+  grid-template-columns: 140px 20px minmax(0, 1fr) 24px;
+}
+
+.event-line-status,
+.event-detail-status {
+  color: var(--accent-strong);
+  background: var(--accent-faint);
+  border: 1px solid var(--accent-strong);
+  border-radius: 20px;
+}
+
+/* ---------- イベント詳細 ---------- */
+
+.event-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.event-detail-status {
+  padding: 6px 12px;
+  font-size: 12px;
+  line-height: 1.8;
+  border: 1px solid;
+  border-radius: 4px;
+}
+
+/* 開催情報は項目名と値を罫線で区切って並べ、見出しのバッジと重ならない項目だけを出す */
+
+.event-detail-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  margin: 24px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+/* 項目名と値は文字の大きさが違うので、行ごとに subgrid で列を共有したままベースラインで揃える */
+.event-detail-fact {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.event-detail-fact-label,
+.event-detail-fact-value {
+  margin: 0;
+}
+
+.event-detail-fact-label {
+  padding-right: 32px;
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+
+.event-detail-fact-value {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.event-detail-fact-part {
+  display: inline-block;
+}
+
+/* 説明は改行可能なプレーンテキストなので、改行をそのまま表示する */
+
+.event-detail-description {
+  white-space: pre-line;
+}

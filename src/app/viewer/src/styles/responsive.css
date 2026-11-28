@@ -1,0 +1,337 @@
+/* 画面幅と動きの設定に応じた上書き */
+
+/* ブレークポイントは max-width を降順に並べ、狭い側の指定が後勝ちになるようにする */
+
+@media (width <= 1280px) {
+  .media-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width <= 1100px) and (width > 900px) {
+  .song-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (width <= 960px) {
+  .shell,
+  .nav-inner {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .media-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .viewer-filters-spacer {
+    display: none;
+  }
+
+  .viewer-search {
+    flex-basis: 100%;
+    order: 10;
+    width: 100%;
+    min-width: 100%;
+  }
+
+  .section-head,
+  .section-head-left {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (width <= 900px) {
+  .home-feature-row {
+    grid-template-columns: 1fr;
+  }
+
+  .release-year,
+  .event-group {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .event-group-label {
+    position: static;
+  }
+
+  .song-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .detail-page-content > .rel-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (width <= 720px) {
+  .viewer-ambient-light {
+    right: -420px;
+  }
+
+  .viewer-ambient-wash {
+    left: -440px;
+  }
+
+  .hero-data {
+    padding: 64px 0 48px;
+  }
+
+  .hero-ledger {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 36px;
+  }
+
+  /* 2 列だと 5 項目目が余るので、観測開始だけ全幅にして件数を 2 列ずつ並べる */
+  .hero-ledger-row:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .hero-ledger-label {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+
+  .hero-ledger-value {
+    font-size: 20px;
+  }
+
+  .hero-tagline {
+    font-size: 13px;
+  }
+
+  .page-section {
+    padding-top: 40px;
+  }
+
+  .song-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-page > .detail-page-content {
+    padding: 24px 18px;
+  }
+
+  .detail-page-content .detail-title {
+    font-size: 28px;
+  }
+
+  .song-credit-grid,
+  .detail-panel .song-credit-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .song-credit-item {
+    padding: 18px;
+  }
+
+  .detail-page-content .rel-chip {
+    gap: 12px;
+    padding: 14px 10px;
+  }
+
+  .detail-page-content .rel-thumb {
+    width: 72px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .detail-panel {
+    width: 100%;
+  }
+
+  .detail-body {
+    padding: 24px 20px 48px;
+  }
+
+  /* 縦の線を左端に寄せ、日付と種別を 1 段目、題名と会場を 2 段目に積む */
+
+  .event-line,
+  .event-line-with-year {
+    grid-template-columns: 16px minmax(0, 1fr);
+    column-gap: 12px;
+    padding: 0 4px;
+  }
+
+  .event-line-axis {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+  }
+
+  .event-line-dot {
+    top: 22px;
+  }
+
+  .event-line-date {
+    flex-direction: row;
+    grid-row: 1;
+    grid-column: 2;
+    gap: 8px;
+    align-items: baseline;
+    padding-top: 14px;
+  }
+
+  .event-line-date-main {
+    font-size: 15px;
+  }
+
+  .event-line-body {
+    grid-row: 2;
+    grid-column: 2;
+    padding: 4px 0 16px;
+  }
+
+  .event-line-arrow {
+    display: none;
+  }
+
+  .release-row {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    padding: 0 4px;
+  }
+
+  .release-row-date {
+    grid-column: 1;
+    padding-top: 14px;
+    font-size: 15px;
+    text-align: left;
+  }
+
+  .release-row-body {
+    grid-column: 1;
+    padding: 4px 0 16px;
+  }
+
+  .release-row-title {
+    font-size: 16px;
+  }
+
+  .release-row::after {
+    display: none;
+  }
+
+  /* リンクはボトムナビへ移動するためヘッダーからは消す */
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-utils {
+    margin-left: auto;
+  }
+
+  .bottom-nav {
+    display: flex;
+  }
+
+  /* ボトムナビでフッター末尾が隠れないようにする */
+
+  body {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  .theme-trigger {
+    justify-content: center;
+    width: 40px;
+    padding: 0;
+  }
+
+  .theme-trigger .label,
+  .theme-trigger .caret {
+    display: none;
+  }
+
+  .theme-pop {
+    position: fixed;
+    top: 64px;
+    right: 20px;
+    left: 20px;
+    width: auto;
+  }
+
+  .media-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* 横並びだと本文が狭くなりすぎるので縦積みにし、サムネ縦幅への本文固定を外す */
+
+  .feature-grid-link {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-grid-link:has(.feature-art-link) .feature-body {
+    height: auto;
+  }
+
+  .feature-track-list {
+    grid-template-columns: 1fr;
+    max-height: 320px;
+  }
+
+  .detail-head {
+    padding: 16px 20px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width <= 420px) {
+  .brand-text {
+    display: none;
+  }
+
+  .hero-mark.hero-mark-data {
+    font-size: clamp(40px, 13vw, 52px);
+    letter-spacing: 0.08em;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media-card,
+  .song-grid-card,
+  .release-row::after,
+  .event-line-arrow {
+    transform: none;
+    transition: none;
+  }
+
+  .media-card::after,
+  .song-grid-card::after {
+    transition: none;
+  }
+
+  .detail-page-content .rel-chip {
+    transition: none;
+  }
+
+  .detail-page-content .rel-chip[href]:hover {
+    transform: none;
+  }
+
+  .detail-overlay,
+  .detail-panel {
+    animation: none;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "vendor/infection/infection/resources/schema.json",
+  "source": {
+    "directories": [
+      "app",
+      "packages"
+    ]
+  },
+  "logs": {
+    "text": "reports/infection.log",
+    "html": "reports/infection.html",
+    "summaryJson": "reports/infection-summary.json"
+  },
+  "mutators": {
+    "@default": true
+  }
+}

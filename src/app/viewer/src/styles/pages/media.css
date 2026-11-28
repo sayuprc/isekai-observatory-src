@@ -1,0 +1,123 @@
+/* メディア一覧とメディア詳細 */
+
+.media-card-title {
+  font-size: 18px;
+}
+
+.media-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+/* YouTube 以外はサムネイルを導出できないので、プラットフォーム名を地に置く */
+
+.media-card-thumb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--accent) 24%, var(--bg-elev-2)),
+    color-mix(in oklab, var(--accent) 8%, var(--bg-elev-2))
+  );
+  border-radius: 2px;
+}
+
+.media-card-thumb-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-detail-thumbnail-link {
+  position: relative;
+  display: block;
+  max-width: 800px;
+  margin: 0 auto 32px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.media-detail-thumbnail-overlay {
+  position: absolute;
+  inset: auto 12px 12px auto;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  letter-spacing: 0.08em;
+  background: rgb(0 0 0 / 70%);
+  border-radius: 3px;
+  opacity: 1;
+}
+
+.media-detail-thumbnail {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+.media-detail-thumbnail-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--accent) 24%, var(--bg-elev-2)),
+    color-mix(in oklab, var(--accent) 8%, var(--bg-elev-2))
+  );
+}
+
+.media-detail-thumbnail-placeholder-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  color: var(--fg-muted);
+  letter-spacing: 0.1em;
+}
+
+/* チップ内のメディアサムネイル(楽曲ドロワーの関連メディア一覧) */
+
+.rel-thumb {
+  display: block;
+  flex-shrink: 0;
+  width: 96px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+.detail-page-content .rel-thumb {
+  border-radius: 3px;
+}
+
+.rel-thumb-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--accent) 24%, var(--bg-elev-2)),
+    color-mix(in oklab, var(--accent) 8%, var(--bg-elev-2))
+  );
+}
+
+.rel-thumb-placeholder-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--fg-muted);
+  letter-spacing: 0.08em;
+}

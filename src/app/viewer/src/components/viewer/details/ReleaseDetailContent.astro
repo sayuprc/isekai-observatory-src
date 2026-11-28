@@ -1,0 +1,51 @@
+---
+import { RELEASE_GROUP_TYPE_NAMES, releaseFormatText, type ReleaseGroup } from '../../../features/releases/types';
+import { dottedDate } from '../../../shared/date';
+import DetailTab from './DetailTab.astro';
+import DetailTabs from './DetailTabs.astro';
+import ReleaseVersionBody from './ReleaseVersionBody.astro';
+import TagChips from './TagChips.astro';
+
+interface Props {
+  releaseGroup: ReleaseGroup;
+}
+
+const { releaseGroup } = Astro.props;
+const tabGroup = `release-${releaseGroup.releaseGroupId}`;
+---
+
+<div class="detail-page-content release-detail-content" data-share-title={releaseGroup.title}>
+  <div class="meta-row">
+    <span class="pill" data-release-type={String(releaseGroup.type)}>
+      {RELEASE_GROUP_TYPE_NAMES[releaseGroup.type]}
+    </span>
+  </div>
+  <h1 class="detail-title">{releaseGroup.title}</h1>
+  {releaseGroup.description && (
+    <p class="detail-description" style="margin-top: 16px;">
+      {releaseGroup.description}
+    </p>
+  )}
+  <TagChips tags={releaseGroup.tags} />
+
+  <DetailTabs label="版">
+    {releaseGroup.releases.map((release, index) => {
+      const formats = releaseFormatText(release.formats);
+
+      return (
+        <DetailTab
+          group={tabGroup}
+          id={String(index)}
+          label={release.name !== '' ? release.name : formats}
+          checked={index === 0}
+        >
+          <div class="release-version-info">
+            <span class="label-mono">{dottedDate(release.releasedOn)}</span>
+            <span class="label-mono">{formats}</span>
+          </div>
+          <ReleaseVersionBody release={release} />
+        </DetailTab>
+      );
+    })}
+  </DetailTabs>
+</div>
